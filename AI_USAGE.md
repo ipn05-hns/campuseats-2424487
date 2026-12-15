@@ -42,3 +42,11 @@
 - **How Output Was Used & Verified:**
   - Inspected AI-suggested fixes for propagating `vendorId` and `vendorOwnerUid` from `VendorPage.jsx` into `src/services/orders.js` and tested order placement end-to-end in the live app (`Order #9C6r`).
   - Reviewed and published the updated `firestore.rules` in both VS Code and the Firebase Console Rules editor, then independently ran all three Rules Playground simulations (`get` allowed on own order, `update` denied on vendor menu for student, and `update` denied on locked order fields) to capture verification screenshots in `docs/m2/`.
+
+## Week 8
+- **Tool Used:** Gemini
+- **Purpose:** Configuring Vitest with `jsdom` in `vite.config.js`, refactoring `CartProvider.jsx` with `useCallback`/`useMemo`, splitting admin/vendor routes with `React.lazy` and `Suspense`, writing unit/component tests for checkout, menu cards, protected routes, and per-item order notes, and deploying to Firebase Hosting.
+- **How Output Was Used & Verified:**
+  - Reviewed and adapted AI-generated `CartProvider` memoization so existing per-item note handlers (`setItemNote` / `updateNote`) remained intact.
+  - Fixed a duplicate `export default` syntax issue in `vite.config.js` before running `npm run test:run` and verifying all test suites pass.
+  - Verified `npm run deploy` published both `dist/` and `firestore.rules` to `https://campuseats-2424487.web.app`, tested deep links (`/orders`) directly in the browser, and saved verification screenshots in `docs/m2/`.

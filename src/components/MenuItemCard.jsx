@@ -1,11 +1,13 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
+import { normalizeOrderNote } from '../features.js';
 
 function MenuItemCard({ item, onAdd, isFavourited = false, onToggleFavourite }) {
   const [showNote, setShowNote] = useState(false);
   const [note, setNote] = useState('');
 
   const handleAdd = () => {
-    onAdd({ ...item, note });
+    const cleanNote = normalizeOrderNote(note);
+    onAdd({ ...item, note: cleanNote });
     setNote('');
     setShowNote(false);
   };
@@ -65,4 +67,4 @@ function MenuItemCard({ item, onAdd, isFavourited = false, onToggleFavourite }) 
   );
 }
 
-export default MenuItemCard;
+export default memo(MenuItemCard);

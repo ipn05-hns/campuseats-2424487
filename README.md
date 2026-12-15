@@ -1,16 +1,17 @@
-# React + Vite
+# CampusEats (Matric: 2424487)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live App:** https://campuseats-2424487.web.app
 
-Currently, two official plugins are available:
+CampusEats is a cross-platform campus food ordering web application built with **React**, **Vite**, and **Firebase** (Authentication, Cloud Firestore, and Firebase Hosting) for **BICS 3301 Cross-Platform Software Development** at IIUM.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Key Features & Highlights
+* **Shop & Ordering:** Browse vendors (including **Ipan's Shop**), manage cart items, set pickup details, and track orders in Cloud Firestore.
+* **Personal Feature (Matric Digit 7 — Order Notes per Item):** Add, trim, normalize, and attach per-item order notes (`src/features.js` and `CartProvider.jsx`).
+* **Performance Optimizations:** Memoized `MenuItemCard` (`memo`), stabilized cart callbacks/context values (`useCallback`, `useMemo`), and lazy-loaded route views (`DashboardPage`, `AdminPage`, `SeedPage`) with `React.lazy` and `Suspense`.
+* **Testing & Hosting:** Unit and component tests with **Vitest** and **React Testing Library** (`src/_tests_/`), deployed to Firebase Hosting (`dist/`) with SPA rewrites (`firebase.json`) and Firestore security rules (`firestore.rules`).
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Local Development & Scripts
+* Install dependencies: `npm install`
+* Run dev server: `npm run dev`
+* Run tests once: `npm run test:run`
+* Build & deploy to Firebase Hosting: `npm run deploy`

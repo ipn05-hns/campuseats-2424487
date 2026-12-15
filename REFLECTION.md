@@ -41,3 +41,19 @@ While wiring up `CartProvider.jsx` and `CheckoutForm.jsx`, Vite threw a `[PARSE_
 - **Undefined `vendorId` in `WriteBatch.set()`:** Placing an order initially failed because `vendorId` and `vendorOwnerUid` were not propagated onto menu items in `VendorPage.jsx`. Attaching `vendorId`, `vendorName`, and `vendorOwnerUid` when mapping `menu` items and adding safe fallbacks in `placeOrders()` resolved the batch write error.
 - **Nested `<li>` Hydration Warning in `CartPage.jsx`:** Wrapping `<CartItem />` (which already renders a root `<li>`) inside another `<li>` triggered a React DOM nesting warning; replacing the outer wrapper resolved the warning cleanly.
 - **Order Creation Permissions:** Ensuring `vendorOwner(vendorId)` safely checks document existence and matching `vendorOwnerUid` with the vendor document's `ownerUid` allowed valid student orders to commit while blocking unauthorized edits.
+
+## Week 8
+
+### 1. Tests & Bugs They Catch
+- **`validation.test.js` (`validateCheckout`):** Verifies valid order inputs pass cleanly, missing `name`/`mahallah`/`pickupTime` fields return all expected error keys, and out-of-hours pickup times like `23:15` are rejected. This catches regressions where invalid or after-hours orders could slip through checkout.
+- **`MenuItemCard.test.jsx`:** Checks that item names and two-decimal `RM` prices render accurately, clicking **Add to cart** passes the item object to `onAdd`, and unavailable items disable the action button. This prevents students from adding sold-out dishes or seeing broken price formatting.
+- **`ProtectedRoute.test.jsx`:** Mocks `useAuth` to confirm unauthenticated guests visiting `/orders` are redirected to `/login`, while signed-in users see the protected route. This catches broken auth guards without needing live Firebase credentials in CI/tests.
+- **`orderNotes.test.js` (Matric Digit 7 — Order notes per item):** Tests `normalizeOrderNote` and `attachNoteToCartLine` across normal notes with extra whitespace, spaces-only strings, and overly long inputs (>120 chars). This ensures whitespace-only notes are stripped cleanly and oversized text never bloats cart/order documents.
+
+### 2. Deployment & Issue Resolved
+- After configuring Vitest and optimizing re-renders (`memo` on `MenuItemCard`, `useCallback`/`useMemo` in `CartProvider`, and `React.lazy` + `Suspense` for `DashboardPage`, `AdminPage`, and `SeedPage`), I initialized Firebase Hosting (`firebase init hosting` with `dist` as public directory and SPA rewrite enabled) and ran `npm run deploy`.
+- The app is live at `https://campuseats-2424487.web.app`.
+- **Problem & Fix:** Initially, running `vite build` bundled everything into a single large JS chunk (>500 kB) before route-level lazy splitting was wired up, and direct navigation to `/orders` requires the `** -> /index.html` rewrite in `firebase.json`. Adding `React.lazy` + `Suspense` split `DashboardPage` and `AdminPage` into separate chunks, and keeping the rewrite in `firebase.json` ensured deep links like `/orders` load reliably on refresh.
+
+### 3. One Decision I Would Change (Weeks 5–8)
+- Looking back across Weeks 5–8, I would extract pure business logic and validation helpers (`validation.js` and `features.js`) into standalone modules from Week 5 instead of keeping them inside React components until Week 8. Separating pure logic earlier makes edge cases (such as trimming per-item order notes and propagating `vendorOwnerUid`) much easier to unit-test immediately as features are built rather than refactoring right before deployment.
