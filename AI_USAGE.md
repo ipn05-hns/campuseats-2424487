@@ -35,3 +35,10 @@
 - What I asked for: Clarifying the difference between `useVendors.js` and `useVendor.js`, checking Firestore `onSnapshot` cleanup and `writeBatch` patterns, troubleshooting Vite OXC parse errors, and structuring per-user Firestore subcollections for saving favourite items and orders.
 - What I kept, changed or rejected, and why: Kept the single cleanup wrapper in `useVendor.js` and separate `favouriteItems` and `favouriteOrders` subcollections under `users/{uid}`; wrote the Firestore service functions, per-item order notes (`items[].note`), and UI layout myself while adapting `OrdersPage.jsx`, `MenuItemCard.jsx`, and `FavouritesPage.jsx` to match my existing card styles.
 - One thing the AI got wrong and how I fixed it: Two example snippets included trailing explanatory bullet lines below the closing braces, causing Vite `[PARSE_ERROR]` build errors in `CartProvider.jsx` and `CheckoutForm.jsx`, which I fixed by removing the extra non-code lines at the bottom of both files.
+
+## Week 7
+- **Tool Used:** Gemini
+- **Purpose:** Troubleshooting `WriteBatch.set()` undefined field errors, resolving React DOM nesting warnings in `CartPage.jsx`, refining `firestore.rules` helper functions, and verifying Rules Playground simulation inputs.
+- **How Output Was Used & Verified:**
+  - Inspected AI-suggested fixes for propagating `vendorId` and `vendorOwnerUid` from `VendorPage.jsx` into `src/services/orders.js` and tested order placement end-to-end in the live app (`Order #9C6r`).
+  - Reviewed and published the updated `firestore.rules` in both VS Code and the Firebase Console Rules editor, then independently ran all three Rules Playground simulations (`get` allowed on own order, `update` denied on vendor menu for student, and `update` denied on locked order fields) to capture verification screenshots in `docs/m2/`.

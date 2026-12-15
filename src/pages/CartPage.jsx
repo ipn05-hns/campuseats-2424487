@@ -32,7 +32,7 @@ export default function CartPage() {
       <div className="card">
         <ul className="cart-list">
           {cart.map((line) => (
-            <li key={line.item.id}>
+            <div key={line.item.id}>
               <CartItem
                 line={line}
                 onChangeQty={changeQty}
@@ -49,7 +49,7 @@ export default function CartPage() {
                 value={line.note ?? ''}
                 onChange={(e) => setItemNote(line.item.id, e.target.value)}
               />
-            </li>
+            </div>
           ))}
         </ul>
         <p className="cart-total">Total: RM {total.toFixed(2)}</p>

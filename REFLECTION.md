@@ -28,3 +28,16 @@ Alongside this, I added a **Favourites** feature accessible via `/favourites` in
 
 ### Bug Encountered & Fix
 While wiring up `CartProvider.jsx` and `CheckoutForm.jsx`, Vite threw a `[PARSE_ERROR] Expected a semicolon or an implicit semicolon after a statement` build error because plain-text markdown summary notes were accidentally pasted below the closing braces of those files. Removing the stray trailing lines outside the JavaScript code resolved the transform error immediately.
+
+## Week 7
+
+### What I Built & Verified
+- Implemented role-based Firestore Security Rules (`firestore.rules`) covering `users`, `vendors`, `menu`, `orders`, and user `favouriteItems` / `favouriteOrders` subcollections.
+- Added safe `vendorOwner(vendorId)` lookup logic using `exists()` checks so order creation validates `studentUid == request.auth.uid`, `status == 'Received'`, and `vendorOwnerUid == vendorOwner(vendorId)`.
+- Enforced field-level update constraints on `orders`: vendors can only modify `status`, while students can only modify `pickupTime` or delete an order while `status == 'Received'`.
+- Verified rules in the Firebase Rules Playground (`fig-2-1-playground-allowed.png`, `fig-2-2-playground-denied.png`, and `fig-3-2-feature-rule.png`) and placed a live end-to-end test order (`#9C6r` at Kafe Mahallah Aminah).
+
+### Challenges & Debugging
+- **Undefined `vendorId` in `WriteBatch.set()`:** Placing an order initially failed because `vendorId` and `vendorOwnerUid` were not propagated onto menu items in `VendorPage.jsx`. Attaching `vendorId`, `vendorName`, and `vendorOwnerUid` when mapping `menu` items and adding safe fallbacks in `placeOrders()` resolved the batch write error.
+- **Nested `<li>` Hydration Warning in `CartPage.jsx`:** Wrapping `<CartItem />` (which already renders a root `<li>`) inside another `<li>` triggered a React DOM nesting warning; replacing the outer wrapper resolved the warning cleanly.
+- **Order Creation Permissions:** Ensuring `vendorOwner(vendorId)` safely checks document existence and matching `vendorOwnerUid` with the vendor document's `ownerUid` allowed valid student orders to commit while blocking unauthorized edits.
