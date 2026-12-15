@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']; //[cite: 22]
+const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair'];
 
 function validate(values) {
   const errors = {};
@@ -16,16 +16,16 @@ function validate(values) {
     errors.pickupTime = 'Pickup time must be between 07:00 and 22:00.';
   }
   return errors;
-} //
+}
 
-function CheckoutForm({ onPlaceOrder }) {
-  const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' });
-  const [errors, setErrors] = useState({}); //[cite: 22]
+function CheckoutForm({ defaultName = '', onPlaceOrder }) {
+  const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' });
+  const [errors, setErrors] = useState({});
 
   function handleChange(event) {
     const { name, value } = event.target;
     setValues((prev) => ({ ...prev, [name]: value }));
-  } //[cite: 22]
+  }
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -34,12 +34,12 @@ function CheckoutForm({ onPlaceOrder }) {
     if (Object.keys(found).length === 0) {
       onPlaceOrder(values);
     }
-  } //[cite: 22]
+  }
 
   return (
     <form className="card form" onSubmit={handleSubmit} noValidate>
       <h3>Checkout</h3>
-      
+
       <label htmlFor="name">Name</label>
       <input id="name" name="name" value={values.name} onChange={handleChange} />
       {errors.name && <p className="field-error">{errors.name}</p>}
@@ -57,6 +57,7 @@ function CheckoutForm({ onPlaceOrder }) {
 
       <button type="submit" className="btn">Place order</button>
     </form>
-  ); //[cite: 22]
+  );
 }
+
 export default CheckoutForm;

@@ -23,6 +23,7 @@ function Header() {
         <NavLink to="/" className="logo">CampusEats</NavLink>
         <nav className="nav">
           <NavLink to="/">Vendors</NavLink>
+          <NavLink to="/favourites">Favourites</NavLink>
           <NavLink to="/orders">My Orders</NavLink>
           <NavLink to="/cart">
             Cart <span className="badge">{totalCount}</span>

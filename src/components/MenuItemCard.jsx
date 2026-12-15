@@ -1,26 +1,45 @@
 import { useState } from 'react';
 
-function MenuItemCard({ item, onAdd }) {
+function MenuItemCard({ item, onAdd, isFavourited = false, onToggleFavourite }) {
   const [showNote, setShowNote] = useState(false);
-  const [note, setNote] = useState(''); //
+  const [note, setNote] = useState('');
 
   const handleAdd = () => {
     onAdd({ ...item, note });
     setNote('');
     setShowNote(false);
-  }; //
+  };
 
   return (
     <div className="card">
-      <div className="thumb">{item.name.charAt(0)}</div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div className="thumb">{item.name.charAt(0)}</div>
+        {onToggleFavourite && (
+          <button
+            type="button"
+            className="link"
+            aria-label={isFavourited ? 'Remove from favourites' : 'Add to favourites'}
+            title={isFavourited ? 'Remove from favourites' : 'Save to favourites'}
+            onClick={onToggleFavourite}
+            style={{
+              fontSize: '1.35rem',
+              lineHeight: 1,
+              color: isFavourited ? '#b3261e' : '#94a3b8',
+            }}
+          >
+            {isFavourited ? '♥' : '♡'}
+          </button>
+        )}
+      </div>
+
       <span className="muted" style={{ fontSize: '0.8rem', textTransform: 'uppercase' }}>
         {item.category}
       </span>
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
-      <p><strong>RM {item.price.toFixed(2)}</strong></p>
+      <p><strong>RM {Number(item.price).toFixed(2)}</strong></p>
 
-      {/* Matric Feature 7 Step: Add note button toggle */}
+      {/* Matric Feature 7: Per-item order note */}
       <button
         type="button"
         className="link"
@@ -43,6 +62,7 @@ function MenuItemCard({ item, onAdd }) {
         {item.available ? 'Add to cart' : 'Sold out'}
       </button>
     </div>
-  ); //
+  );
 }
+
 export default MenuItemCard;

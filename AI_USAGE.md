@@ -29,3 +29,9 @@
 - What I asked for: Debugging TypeError in Header.jsx cart badge count and preserving route state in ProtectedRoute.jsx.
 - What I kept, changed or rejected, and why: Kept passing `state={{ from: location.pathname }}` to redirect users back after login; rejected generic navbar boilerplate and wrote Firebase setup, AuthProvider, and personal feature logic myself.
 - One thing the AI got wrong and how I fixed it: AI assumed the cart array in useCart() was named `items` instead of `cart` and used wrong CSS class names (`site-header` and `brand`), which I fixed to match my existing state and `header` classes.
+
+## Week 6
+- Tool(s): Gemini
+- What I asked for: Clarifying the difference between `useVendors.js` and `useVendor.js`, checking Firestore `onSnapshot` cleanup and `writeBatch` patterns, troubleshooting Vite OXC parse errors, and structuring per-user Firestore subcollections for saving favourite items and orders.
+- What I kept, changed or rejected, and why: Kept the single cleanup wrapper in `useVendor.js` and separate `favouriteItems` and `favouriteOrders` subcollections under `users/{uid}`; wrote the Firestore service functions, per-item order notes (`items[].note`), and UI layout myself while adapting `OrdersPage.jsx`, `MenuItemCard.jsx`, and `FavouritesPage.jsx` to match my existing card styles.
+- One thing the AI got wrong and how I fixed it: Two example snippets included trailing explanatory bullet lines below the closing braces, causing Vite `[PARSE_ERROR]` build errors in `CartProvider.jsx` and `CheckoutForm.jsx`, which I fixed by removing the extra non-code lines at the bottom of both files.
